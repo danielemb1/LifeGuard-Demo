@@ -1,3 +1,13 @@
+# LifeGuard-Demo
+הדגמה יום דמו
+
+**כניסה להדגמה:** https://danielemb1.github.io/LifeGuard-Demo/app.html
+
+ההדגמה רצה כולה בדפדפן של כל מבקר, והקריאות בה לא נשלחות לאף גורם אמיתי. זהו עותק של
+[מאגר הפרויקט](https://github.com/Ariel-Vibe-Algorithm/LifeGuard-).
+
+---
+
 # LifeGuard – מערכת חכמה לבטיחות אישית
 
 **Personal Safety Platform | Emergency Response | AI & Geospatial Intelligence**
