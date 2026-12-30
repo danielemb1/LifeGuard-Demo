@@ -1,0 +1,19 @@
+{
+  "name": "LifeGuard",
+  "short_name": "LifeGuard",
+  "description": "קריאת חירום, ליווי הביתה ומעגל ביטחון",
+  "lang": "he",
+  "dir": "rtl",
+  "id": "/LifeGuard-Demo/app/",
+  "start_url": "/LifeGuard-Demo/app/#home",
+  "scope": "/LifeGuard-Demo/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F7F6",
+  "theme_color": "#F2F7F6",
+  "icons": [
+    { "src": "/LifeGuard-Demo/app/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/LifeGuard-Demo/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/LifeGuard-Demo/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
