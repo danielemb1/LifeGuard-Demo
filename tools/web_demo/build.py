@@ -65,7 +65,7 @@ ENTRY = """<!doctype html>
 <meta http-equiv="refresh" content="0; url=app/">
 </head>
 <body style="font-family:system-ui,Arial,sans-serif;text-align:center;padding:3rem 1rem">
-<!-- The printed QR code points here. Keep this address: https://ariel-vibe-algorithm.github.io/LifeGuard-/app.html -->
+<!-- The printed QR code points here: keep this address (app.html). -->
 <p><a href="app/">כניסה להדגמה של LifeGuard</a></p>
 </body>
 </html>
@@ -183,7 +183,7 @@ def build(pyodide, base, layers):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pyodide", required=True)
-    ap.add_argument("--base", default="/LifeGuard-/app/", help="path of the demo on the site")
+    ap.add_argument("--base", default="/LifeGuard-Demo/app/", help="path of the demo on the site")
     ap.add_argument("--with-layers", action="store_true")
     a = ap.parse_args()
     build(a.pyodide, a.base, a.with_layers)

@@ -1,8 +1,8 @@
-// LifeGuard service worker (scope /LifeGuard-/app/).
+// LifeGuard service worker (scope /LifeGuard-Demo/app/).
 // - Web Push: shows the notification the server sent (content is minimal by design: no location, no medical info).
 // - Offline start: the app shell is cached. API calls (/v1/...) are NEVER cached or answered from the cache:
 //   offline they fail, and the app tells the user plainly that nothing was sent.
-// - AI hazard models (/LifeGuard-/app/models/) and the on-device model runtime (/LifeGuard-/app/vendor/): NOT part of the shell, and never
+// - AI hazard models (/LifeGuard-Demo/app/models/) and the on-device model runtime (/LifeGuard-Demo/app/vendor/): NOT part of the shell, and never
 //   copied into the shell cache. The page puts them into MODEL_CACHE itself (hazard.js), each file checked against
 //   its sha256 first:
 //   * YAMNet + hazard heads (~15MB): only after the user turns on "listening for danger".
@@ -15,11 +15,11 @@
 //   subscription. The push handler therefore always calls showNotification, whatever the payload looks like.
 const CACHE = 'lg-demo-27e66dbdbc3e';
 const MODEL_CACHE = 'lg-hazard-models-v1';   // same name in hazard.js
-const SHELL = ['/LifeGuard-/app/', '/LifeGuard-/app/index.html', '/LifeGuard-/app/app.css', '/LifeGuard-/app/app.js', '/LifeGuard-/app/boot.js', '/LifeGuard-/app/demo.css', '/LifeGuard-/app/api.js', '/LifeGuard-/app/icons.js',
-  '/LifeGuard-/app/envmap.js', '/LifeGuard-/app/link.css', '/LifeGuard-/app/hazard.js', '/LifeGuard-/app/hazard_core.js', '/LifeGuard-/app/clap_engine.js',
-  '/LifeGuard-/app/manifest.webmanifest', '/LifeGuard-/app/icon.svg', '/LifeGuard-/app/icon-192.png', '/LifeGuard-/app/icon-512.png',
-  '/LifeGuard-/app/apple-touch-icon-180.png', '/LifeGuard-/app/apple-touch-icon-167.png', '/LifeGuard-/app/apple-touch-icon-152.png',
-  '/LifeGuard-/app/apple-touch-icon-120.png'];
+const SHELL = ['/LifeGuard-Demo/app/', '/LifeGuard-Demo/app/index.html', '/LifeGuard-Demo/app/app.css', '/LifeGuard-Demo/app/app.js', '/LifeGuard-Demo/app/boot.js', '/LifeGuard-Demo/app/demo.css', '/LifeGuard-Demo/app/api.js', '/LifeGuard-Demo/app/icons.js',
+  '/LifeGuard-Demo/app/envmap.js', '/LifeGuard-Demo/app/link.css', '/LifeGuard-Demo/app/hazard.js', '/LifeGuard-Demo/app/hazard_core.js', '/LifeGuard-Demo/app/clap_engine.js',
+  '/LifeGuard-Demo/app/manifest.webmanifest', '/LifeGuard-Demo/app/icon.svg', '/LifeGuard-Demo/app/icon-192.png', '/LifeGuard-Demo/app/icon-512.png',
+  '/LifeGuard-Demo/app/apple-touch-icon-180.png', '/LifeGuard-Demo/app/apple-touch-icon-167.png', '/LifeGuard-Demo/app/apple-touch-icon-152.png',
+  '/LifeGuard-Demo/app/apple-touch-icon-120.png'];
 // a hanging network ("lie-fi") must not keep the app from opening: after this long, serve the cached shell
 const NAV_TIMEOUT_MS = 4000;
 const URGENT = new Set(['incident_new', 'escort_alarm']);
@@ -39,12 +39,12 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith('/LifeGuard-/app/')) return; // API & others: network only
-  if (url.pathname.startsWith('/LifeGuard-/app/models/') || url.pathname.startsWith('/LifeGuard-/app/vendor/')) {
+  if (url.origin !== self.location.origin || !url.pathname.startsWith('/LifeGuard-Demo/app/')) return; // API & others: network only
+  if (url.pathname.startsWith('/LifeGuard-Demo/app/models/') || url.pathname.startsWith('/LifeGuard-Demo/app/vendor/')) {
     event.respondWith(fetch(req).catch(async (e) => (await caches.match(req, { cacheName: MODEL_CACHE })) || Promise.reject(e)));
     return;
   }
-  if (url.pathname.startsWith('/LifeGuard-/app/py/')) {   // demo runtime: large and versioned with the cache name
+  if (url.pathname.startsWith('/LifeGuard-Demo/app/py/')) {   // demo runtime: large and versioned with the cache name
     event.respondWith(caches.open(CACHE).then(async (c) => (await c.match(req)) || fetch(req).then((res) => {
       if (res.ok) c.put(req, res.clone()).catch(() => {});
       return res;
@@ -53,7 +53,7 @@ self.addEventListener('fetch', (event) => {
   }
   // network first (so updates arrive), cached shell when the network is unavailable or hangs
   const fromCache = async () => (await caches.match(req, { ignoreSearch: true }))
-    || (req.mode === 'navigate' ? (await caches.match('/LifeGuard-/app/')) || caches.match('/LifeGuard-/app/index.html') : undefined);
+    || (req.mode === 'navigate' ? (await caches.match('/LifeGuard-Demo/app/')) || caches.match('/LifeGuard-Demo/app/index.html') : undefined);
   event.respondWith((async () => {
     const net = fetch(req).then((res) => {
       if (res.ok) {
@@ -92,10 +92,10 @@ self.addEventListener('push', (event) => {
     renotify: true,
     dir: 'rtl',
     lang: 'he',
-    icon: '/LifeGuard-/app/icon-192.png',
-    badge: '/LifeGuard-/app/icon-192.png',
+    icon: '/LifeGuard-Demo/app/icon-192.png',
+    badge: '/LifeGuard-Demo/app/icon-192.png',
     requireInteraction: URGENT.has(type),
-    data: { url: data.url || '/LifeGuard-/app/', type },
+    data: { url: data.url || '/LifeGuard-Demo/app/', type },
   };
   event.waitUntil((async () => {
     try {
@@ -113,7 +113,7 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = new URL((event.notification.data && event.notification.data.url) || '/LifeGuard-/app/', self.location.origin).href;
+  const target = new URL((event.notification.data && event.notification.data.url) || '/LifeGuard-Demo/app/', self.location.origin).href;
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const w of wins) {

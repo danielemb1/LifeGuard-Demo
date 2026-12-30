@@ -71,4 +71,4 @@ def test_published_demo_is_complete():
         assert build.sha(os.path.join(app, "py", lock[name]["file_name"])) == lock[name]["sha256"]
     with open(os.path.join(app, "index.html"), encoding="utf-8") as fh:
         html = fh.read()
-    assert "/LifeGuard-/app/boot.js" in html and '"/app/' not in html
+    assert "/LifeGuard-Demo/app/boot.js" in html and '"/app/' not in html

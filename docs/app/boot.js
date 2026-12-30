@@ -1,6 +1,6 @@
 // Entrance of the QR demo: starts the in-browser server, opens a guest account, then loads the unchanged app.
 const $ = (id) => document.getElementById(id);
-const worker = new Worker('/LifeGuard-/app/py/worker.js', { type: 'module' });
+const worker = new Worker('/LifeGuard-Demo/app/py/worker.js', { type: 'module' });
 const waiting = new Map();
 let seq = 0, ready;
 const serverReady = new Promise((resolve, reject) => { ready = { resolve, reject }; });
@@ -39,7 +39,7 @@ for (const name of ['append', 'replaceChildren']) {
   Element.prototype[name] = function (...kids) { return dom.apply(this, kids.filter((k) => k != null)); };
 }
 
-const { getToken, setSession, clearSession } = await import('/LifeGuard-/app/api.js');
+const { getToken, setSession, clearSession } = await import('/LifeGuard-Demo/app/api.js');
 const post = async (path) => {
   const r = await fetch('/v1' + path, { method: 'POST', body: '{}', headers: { Authorization: 'Bearer ' + (getToken() || '') } });
   const b = await r.json();
@@ -68,7 +68,7 @@ try {
   const me = getToken() ? await fetch('/v1/me', { headers: { Authorization: 'Bearer ' + getToken() } }) : null;
   if (!me || !me.ok) { clearSession(); await reset(); }
   if (!location.hash) history.replaceState(null, '', '#home');
-  await import('/LifeGuard-/app/app.js');
+  await import('/LifeGuard-Demo/app/app.js');
   $('demo-load').remove();
   $('demo-bar').hidden = false;
 } catch (e) {

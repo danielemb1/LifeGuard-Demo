@@ -18,14 +18,14 @@ import {
 import { ORT_DIR, ORT_FILES, sha256hex as clapSha256 } from './clap_engine.js';
 
 export const MODEL_CACHE = 'lg-hazard-models-v1';          // also in sw.js (kept on activate, served offline)
-const M_YAMNET = '/LifeGuard-/app/models/yamnet.json';
-const M_BIN = '/LifeGuard-/app/models/yamnet.bin';
-const M_HEADS = '/LifeGuard-/app/models/hazard_heads.json';
+const M_YAMNET = '/LifeGuard-Demo/app/models/yamnet.json';
+const M_BIN = '/LifeGuard-Demo/app/models/yamnet.bin';
+const M_HEADS = '/LifeGuard-Demo/app/models/hazard_heads.json';
 // CLAP sound-danger model: served by the server from the repo's models/ (lifeguard_server._clap_model); the runtime
 // (onnxruntime-web) from server/web/vendor/. Same origin only - nothing is loaded from any other host.
-const C_HEAD = '/LifeGuard-/app/models/clap_head.json';
-const C_BIN = '/LifeGuard-/app/models/clap_head.bin';
-const C_ONNX = '/LifeGuard-/app/models/clap_audio.onnx';
+const C_HEAD = '/LifeGuard-Demo/app/models/clap_head.json';
+const C_BIN = '/LifeGuard-Demo/app/models/clap_head.bin';
+const C_ONNX = '/LifeGuard-Demo/app/models/clap_audio.onnx';
 const CLAP_RETRY_S = [120, 600, 1800, 3600, 6 * 3600];       // background download: silent retries, then every 6 h
 const LOG_DB = 'lg-hazard';
 const LOG_STORE = 'alerts';
@@ -179,13 +179,13 @@ export function createHazard(ctx) {
   async function systemNotification(alert) {
     try {
       if (!('Notification' in window) || Notification.permission !== 'granted' || !('serviceWorker' in navigator)) return;
-      const reg = await navigator.serviceWorker.getRegistration('/LifeGuard-/app/');
+      const reg = await navigator.serviceWorker.getRegistration('/LifeGuard-Demo/app/');
       if (!reg) return;
       const s = strings();
       const label = s.dir === 'rtl' ? alert.label_he || alert.category : LABELS_EN[alert.category] || alert.category;
       await reg.showNotification(s.title, {
         body: fmt(s.notif_body, { label, sev: s.sev[alert.severity] || alert.severity }), tag: 'hazard-' + alert.id,
-        dir: s.dir, lang: S.prefs.language, icon: '/LifeGuard-/app/icon-192.png', badge: '/LifeGuard-/app/icon-192.png', data: { url: '/LifeGuard-/app/#home', type: 'hazard' },
+        dir: s.dir, lang: S.prefs.language, icon: '/LifeGuard-Demo/app/icon-192.png', badge: '/LifeGuard-Demo/app/icon-192.png', data: { url: '/LifeGuard-Demo/app/#home', type: 'hazard' },
       });
     } catch { /* the in-app sheet is still there when the user comes back */ }
   }
@@ -584,7 +584,7 @@ export function createHazard(ctx) {
       S.listen.progress = null;
       S.seqRule = heads.sequence && ['k', 't_low', 's_low', 'span_s'].every((k) => k in heads.sequence) ? heads.sequence : null;
       if (S.monitor) S.monitor.sequenceRule = S.seqRule;
-      const w = new Worker('/LifeGuard-/app/hazard_worker.js', { type: 'module' });
+      const w = new Worker('/LifeGuard-Demo/app/hazard_worker.js', { type: 'module' });
       await new Promise((resolve, reject) => {
         const t = setTimeout(() => reject(new Error('הטעינה של מנוע הזיהוי לא הסתיימה')), 60000);
         w.onmessage = (ev) => {
@@ -681,7 +681,7 @@ export function createHazard(ctx) {
         }
       };
       if (actx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
-        await actx.audioWorklet.addModule('/LifeGuard-/app/hazard_worklet.js');
+        await actx.audioWorklet.addModule('/LifeGuard-Demo/app/hazard_worklet.js');
         node = new AudioWorkletNode(actx, 'lg-hazard-capture', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
         node.port.onmessage = (ev) => onBlock(ev.data);
       } else {

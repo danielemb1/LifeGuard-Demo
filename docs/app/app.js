@@ -2365,7 +2365,7 @@ function viewCommunity(main) {
 
 // ------------------------------------------------------------------ SAFETY CIRCLE
 function shareCode(code, label) {
-  const url = `${location.origin}/LifeGuard-/app/`;
+  const url = `${location.origin}/LifeGuard-Demo/app/`;
   const text = `LifeGuard: אני מזמין/ה אותך להיות איש/אשת קשר לחירום שלי. פתח/י את LifeGuard (${url}), היכנס/י ל"מעגל הביטחון" והזן/י את הקוד ${code}. הקוד חד-פעמי ובתוקף 7 ימים.`;
   const status = h('p', { class: 'muted small', 'data-test': 'share-status' });
   const btn = h('button', { class: 'wide', 'data-test': 'share-code' }, navigator.share ? 'שיתוף הקוד' : 'העתקת ההודעה');
@@ -2584,7 +2584,7 @@ function pushKey() {
 
 async function currentSubscription() {
   if (!pushSupported()) return null;
-  const reg = await navigator.serviceWorker.getRegistration('/LifeGuard-/app/');
+  const reg = await navigator.serviceWorker.getRegistration('/LifeGuard-Demo/app/');
   return reg ? reg.pushManager.getSubscription() : null;
 }
 
@@ -2957,7 +2957,7 @@ function boot() {
   installAudioUnlock();
   onUnauthorized(() => { if (getToken()) endSession(); });
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/LifeGuard-/app/sw.js', { scope: '/LifeGuard-/app/' }).catch(() => { /* app still works online */ });
+    navigator.serviceWorker.register('/LifeGuard-Demo/app/sw.js', { scope: '/LifeGuard-Demo/app/' }).catch(() => { /* app still works online */ });
     navigator.serviceWorker.addEventListener('message', (ev) => {
       const d = ev.data || {};
       if (d.type === 'push') { store.set('lg.lastPush', String(serverNow())); emit('push'); }

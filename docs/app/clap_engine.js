@@ -14,7 +14,7 @@ export const KIND = 'clap_svm';
 // onnxruntime-web files vendored under server/web/vendor/onnxruntime-web/ (see NOTICE there). The page checks these
 // hashes before it keeps a downloaded copy; the parity test checks them against the files.
 export const ORT_VERSION = '1.31.1';
-export const ORT_DIR = '/LifeGuard-/app/vendor/onnxruntime-web/';
+export const ORT_DIR = '/LifeGuard-Demo/app/vendor/onnxruntime-web/';
 export const ORT_FILES = [
   { name: 'ort.wasm.bundle.min.mjs', bytes: 77024, type: 'text/javascript; charset=utf-8',
     sha256: '51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd' },
