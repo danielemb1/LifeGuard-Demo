@@ -1,0 +1,15 @@
+/* QR demo only: loading screen, demo bar and help sheet (colours come from app.css) */
+#demo-load { position: fixed; inset: 0; z-index: 2000; background: var(--bg); color: var(--label); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+#demo-load img { width: 96px; height: 96px; border-radius: 22px; }
+#demo-load h1 { margin: 0; }
+#demo-load p { margin: 0; color: var(--label-2); max-width: 22rem; }
+#demo-load progress { width: 180px; accent-color: var(--accent); }
+#demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 16px; background: var(--accent-tint); color: var(--label); font-size: .88rem; }
+#demo-bar[hidden] { display: none; }
+#demo-bar button { min-height: 44px; white-space: nowrap; padding: 6px 16px; font-size: .9rem; width: auto; margin: 0; }
+#demo-dialog { border: 0; border-radius: 22px; padding: 20px; max-width: 26rem; width: calc(100% - 32px); max-height: 85dvh; overflow: auto; background: var(--surface); color: var(--label); box-shadow: var(--shadow-float); }
+#demo-dialog::backdrop { background: rgba(6, 18, 20, .55); }
+#demo-dialog h2 { margin: 0 0 8px; }
+#demo-dialog ul { margin: 0 0 14px; padding-inline-start: 20px; }
+#demo-dialog li { margin-bottom: 7px; }
+#demo-dialog button { width: 100%; margin-top: 8px; }
